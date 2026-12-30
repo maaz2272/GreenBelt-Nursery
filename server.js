@@ -6,10 +6,11 @@ const PUB = path.join(__dirname, 'public');
 const ADMIN = { email: process.env.ADMIN_EMAIL || 'admin@greenbelt.in', pass: process.env.ADMIN_PASS || 'admin123' };
 
 // --- Storage: Supabase (survives redeploys, needed on Render's free plan) if configured, else a local file (for local testing) ---
-const SB_URL = process.env.SUPABASE_URL, SB_KEY = process.env.SUPABASE_SERVICE_KEY, SB_BUCKET = process.env.SUPABASE_BUCKET || 'uploads';
-const USE_SUPABASE = !!(SB_URL && SB_KEY);
+const SB_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, ''), SB_KEY = (process.env.SUPABASE_SERVICE_KEY || '').trim(), SB_BUCKET = (process.env.SUPABASE_BUCKET || 'uploads').trim();
+let USE_SUPABASE = !!(SB_URL && SB_KEY);
 const DB = path.join(DATA, 'data.json'), UP = path.join(DATA, 'uploads');
-if (!USE_SUPABASE) { fs.mkdirSync(DATA, { recursive: true }); fs.mkdirSync(UP, { recursive: true }); }
+const ensureLocalDirs = () => { fs.mkdirSync(DATA, { recursive: true }); fs.mkdirSync(UP, { recursive: true }); };
+if (!USE_SUPABASE) ensureLocalDirs();
 
 const uid = () => crypto.randomBytes(5).toString('hex');
 const hash = p => crypto.createHash('sha256').update(String(p)).digest('hex');
@@ -49,14 +50,30 @@ const seed = {
   ],
   users: [], messages: []
 };
-async function loadDB() {
-  if (!USE_SUPABASE) return fs.existsSync(DB) ? JSON.parse(fs.readFileSync(DB, 'utf8')) : seed;
-  const r = await fetch(`${SB_URL}/rest/v1/kv_store?key=eq.main&select=value`, { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } });
-  if (!r.ok) throw new Error('Supabase read failed: ' + await r.text());
-  const rows = await r.json();
-  if (rows.length) return rows[0].value;
-  await saveDB(seed); // first run: seed the table
-  return seed;
+function loadLocalDB() {
+  return fs.existsSync(DB) ? JSON.parse(fs.readFileSync(DB, 'utf8')) : seed;
+}
+async function loadDB(retries = 3) {
+  if (!USE_SUPABASE) return loadLocalDB();
+  if (!/^https?:\/\//i.test(SB_URL)) throw new Error(`Invalid SUPABASE_URL (must start with http:// or https://): ${SB_URL}`);
+  let lastErr;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const r = await fetch(`${SB_URL}/rest/v1/kv_store?key=eq.main&select=value`, { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } });
+      if (!r.ok) throw new Error('Supabase read failed: ' + await r.text());
+      const rows = await r.json();
+      if (rows.length) return rows[0].value;
+      await saveDB(seed); // first run: seed the table
+      return seed;
+    } catch (e) {
+      lastErr = e;
+      if (attempt < retries) {
+        console.warn(`Database load attempt ${attempt}/${retries} failed (${e.message}). Retrying...`);
+        await new Promise(res => setTimeout(res, attempt * 1000));
+      }
+    }
+  }
+  throw lastErr;
 }
 async function saveDB(d) {
   if (!USE_SUPABASE) return fs.writeFileSync(DB, JSON.stringify(d, null, 2));
@@ -144,7 +161,17 @@ async function api(req, res, p, m) {
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 (async () => {
-  try { db = await loadDB(); } catch (e) { console.error('Could not load the database:', e.message); process.exit(1); }
+  let usedFallback = false;
+  try {
+    db = await loadDB();
+  } catch (e) {
+    console.error('Could not load Supabase database:', e.message, e.cause || '', USE_SUPABASE ? `(Supabase URL: ${SB_URL})` : '');
+    console.warn('Falling back to local data.json so the server can start. Check SUPABASE_URL / project status on Render.');
+    USE_SUPABASE = false;
+    usedFallback = true;
+    ensureLocalDirs();
+    db = loadLocalDB();
+  }
   http.createServer(async (req, res) => {
     try {
       const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -156,5 +183,5 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
         res.writeHead(200, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream' }); res.end(d);
       });
     } catch (e) { send(res, 500, { error: 'Server error' }); }
-  }).listen(PORT, () => console.log(`\n  Green Belt Nursery running at http://localhost:${PORT}\n  Admin login: ${ADMIN.email} / ${ADMIN.pass}\n  Storage: ${USE_SUPABASE ? 'Supabase (' + SB_URL + ')' : 'local file (' + DATA + ')'}\n`));
+  }).listen(PORT, () => console.log(`\n  Green Belt Nursery running at http://localhost:${PORT}\n  Admin login: ${ADMIN.email} / ${ADMIN.pass}\n  Storage: ${USE_SUPABASE ? 'Supabase (' + SB_URL + ')' : 'local file (' + DATA + (usedFallback ? ', Supabase fallback' : '') + ')'}\n`));
 })();
