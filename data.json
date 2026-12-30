@@ -1,0 +1,157 @@
+{
+  "site": {
+    "name": "Green Belt Nursery",
+    "tagline": "Grown slow, sold local, rooted in your street.",
+    "phone": "+91 7355329189",
+    "email": "hello@greenbelt.in",
+    "address": "LalBagh Madarsa road, Gird Kaimganj, Kaimganj, Farrukhabad, UP (209502)",
+    "hours": "Every day, 8 am to 7 pm",
+    "about": "Green Belt Nursery raises saplings for homes, farms, roadsides and temples. Every plant is grown in our own beds, hardened in the open air, and bagged in the size that suits its roots.",
+    "manifesto": "We grow plants that outlive us.\nWe sell only what we would plant at home.\nEvery sapling is a promise of shade.\nGreen is not a colour, it is a habit.",
+    "aboutImage": "/uploads/22f7b70c38.jpg",
+    "heroImage": "/uploads/c3f97d2530.png"
+  },
+  "plants": [
+    {
+      "en": "Amaltash",
+      "sci": "Golden Shower Tree",
+      "hi": "अमलतास / राजवृक्ष",
+      "plantSize": "",
+      "bagSize": "",
+      "cat": "",
+      "desc": "",
+      "img": "/uploads/12fa592aa5.png",
+      "id": "a28ccdad38"
+    },
+    {
+      "en": "Foxtail Palm",
+      "sci": "Wodyetia bifurcata",
+      "hi": "फॉक्सटेल पाम",
+      "plantSize": "",
+      "bagSize": "",
+      "cat": "",
+      "desc": "",
+      "img": "/uploads/b9baf1d525.png",
+      "id": "4e68e187b6"
+    },
+    {
+      "en": "Pakhar",
+      "sci": "Ficus virens",
+      "hi": "पाकड़",
+      "plantSize": "",
+      "bagSize": "",
+      "cat": "",
+      "desc": "",
+      "img": "/uploads/767b86e1ca.png",
+      "id": "eb6dd803fd"
+    },
+    {
+      "en": "Banyan Tree",
+      "sci": "Ficus benghalensis",
+      "hi": "बरगद",
+      "plantSize": "",
+      "bagSize": "",
+      "cat": "",
+      "desc": "",
+      "img": "/uploads/6f350d5ed7.png",
+      "id": "c15401dc4d"
+    },
+    {
+      "en": "Pink Champa",
+      "sci": "Plumeria rubra",
+      "hi": "गुलाबी चंपा",
+      "plantSize": "",
+      "bagSize": "",
+      "cat": "",
+      "desc": "",
+      "img": "/uploads/5ba4a4c5e9.jpg",
+      "id": "2ee3cdcb38"
+    },
+    {
+      "id": "02a62cdef3",
+      "en": "White Champa",
+      "sci": "Plumeria alba",
+      "hi": "सफेद चंपा",
+      "plantSize": "20-30 cm",
+      "bagSize": "6x8 in poly bag",
+      "price": "",
+      "cat": "Decorative",
+      "img": "/uploads/8fbd90a4ac.webp",
+      "desc": "Sacred basil for courtyards and kitchen windows."
+    },
+    {
+      "id": "959cb27cca",
+      "en": "Red Champa",
+      "sci": "Plumeria rubra",
+      "hi": "लाल चंपा",
+      "plantSize": "60-90 cm",
+      "bagSize": "10x12 in poly bag",
+      "price": 120,
+      "cat": "Trees",
+      "img": "/uploads/154087b07c.png",
+      "desc": "Fast, bitter, and generous with shade."
+    },
+    {
+      "id": "e463518eef",
+      "en": "Yellow Champa",
+      "sci": "Magnolia champaca",
+      "hi": "पीला चंपा",
+      "plantSize": "70-100 cm",
+      "bagSize": "12x14 in poly bag",
+      "price": 180,
+      "cat": "Trees",
+      "img": "/uploads/ba064658f4.png",
+      "desc": "Long-lived shade tree with heart-shaped leaves."
+    }
+  ],
+  "posts": [
+    {
+      "id": "c33df799ed",
+      "title": "Why we bag saplings in black poly",
+      "date": "2026-08-12",
+      "body": "Black bags keep roots dark and warm, which is what young roots expect. We punch drainage holes in every bag.",
+      "img": ""
+    },
+    {
+      "id": "e529e5cca6",
+      "title": "Monsoon planting, a short guide",
+      "date": "2026-07-03",
+      "body": "Plant in the evening, water once deeply, and then leave the rain to do its work.",
+      "img": ""
+    }
+  ],
+  "work": [
+    {
+      "title": "Housing Society Plantation.",
+      "desc": "More than 2000 Bottle Palms, Champa plants planted in different housing societies all over India.",
+      "img": "/uploads/7349462126.webp",
+      "id": "c38b2a86d6"
+    },
+    {
+      "id": "50cf8a5aff",
+      "title": "Highway shoulder, 4 km",
+      "desc": "1,200 neem and peepal saplings planted with the local panchayat.",
+      "img": "/uploads/25dd2d216f.jpg"
+    },
+    {
+      "id": "075e843c7c",
+      "title": "School orchard",
+      "desc": "A 60-tree mango and guava orchard tended by students.",
+      "img": "/uploads/47eb0ecc72.jpg"
+    }
+  ],
+  "lab": [
+    {
+      "id": "d33f05d518",
+      "title": "Cocopeat vs. red soil in 8 in bags",
+      "desc": "Tracking root spread over 12 weeks across four species."
+    },
+    {
+      "id": "101d8be133",
+      "title": "Shade-net hardening",
+      "desc": "How many days of 50% shade before a sapling can take full sun."
+    }
+  ],
+  "users": [],
+  "messages": []
+}
